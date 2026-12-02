@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const nfdrs = require('../app/web/nfdrs4.js');
+const nfdrs = require('../nfdrs4.js');
 
 const base = {
   slopeClass: 1,

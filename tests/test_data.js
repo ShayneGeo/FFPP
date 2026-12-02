@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { aggregate } = require('../app/web/data.js');
+const { aggregate } = require('../data.js');
 
 const selected = [
   { id: '100', name: 'Alpha', weight: 1 },

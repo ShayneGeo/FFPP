@@ -1,35 +1,21 @@
-# FireFamilyPlus Pro V3
+# FireFamilyPlus Pro V3-GIT
 
-A local, browser-based research prototype for RAWS weather, NFDRS, and fire-occurrence analysis.
+Standalone GitHub Pages edition of the supplied V3 research prototype. Open the app at https://shaynegeo.github.io/FFPP/ after publishing this package.
 
-## Run locally
+## Publish
 
-On Windows, double-click `Start.bat`. On Linux or macOS, run:
+1. Extract the ZIP. Upload its contents directly into the root of the FFPP repository (not into a containing folder). Replace existing files when prompted; keep the existing Git repository and history. The root `index.html` is essential. Include `.nojekyll` if possible (GitHub web upload may hide dotfiles; the root index still works without it).
+2. Commit to `main`. In Settings > Pages, select Deploy from a branch, `main`, `/(root)`. Do not select `/docs`.
+3. After Pages reports a successful deployment, open https://shaynegeo.github.io/FFPP/ and hard-refresh (Ctrl+F5).
 
-```bash
-python3 app/server.py
-```
+No Python, Start.bat, server.py, or local installation is required for this web edition. The station catalog is bundled, and the V3 analytical tools execute in the browser. Select stations, reference years, seasonal dates and fuel model, then load the working set. Fire associations require an area selection.
 
-Then open <http://127.0.0.1:8777/>.
+## Live data and CORS
 
-## Workflow
+This edition requests the same public FEMS daily and hourly endpoints and USDA FPA FOD ArcGIS endpoint used by V3. Requests are chunked and limited to four concurrent transfers; FEMS chunks are cached for the browser session (up to 24 hours historical, 30 minutes recent). Only selected years are requested for the initial daily working set. Empty source responses are not interpreted as zero values; malformed data and incomplete fire pages stop the operation. The station catalog works without those APIs.
 
-1. Select one or more stations from the map or 1,956-station catalog.
-2. Select historical years, seasonal dates, and an NFDRS2016 fuel model.
-3. Load the working set; public FEMS weather and NFDRS data are retrieved automatically.
-4. Choose an analysis. Fire records load after confirming an association center and radius.
+Live CORS, upstream response schemas, and interactive operation could not be verified in the packaging environment. If a live request fails because cross-origin access is blocked, GitHub Pages cannot fix that. See `proxy/README.md` for the optional administrator-configured HTTPS relay. The relay is not deployed by this ZIP. Normal analysts need no extra settings once the administrator configures it. Do not use an anonymous third-party CORS proxy.
 
-## Included
+## Scientific boundary
 
-- Map and catalog station selection with weighted complete-day SIGs
-- Climatology, breakpoints, daily/hourly reports, winds, and Event Locators
-- NFDRS4 instantaneous SC/ERC/BI/IC calculator for fuel models V–Z
-- PocketCard builder, Weibull Term analysis, projections, and exports
-- FPA FOD fire associations, summaries, regression, and fire-business candidates
-- JavaScript and Python regression tests
-
-## Important limitation
-
-V3 is not yet a certified, numerically exact replacement for desktop FireFamilyPlus. It uses FEMS-calculated time series and an independent browser implementation of many reports. See `README_FIRST.txt` and `TEST_RESULTS.txt` for the validation boundary.
-
-This Git-ready edition omits the large legacy desktop source, installer, and PDF job-aid collection so the repository can be uploaded through GitHub's web interface.
+The original V3 interface, statistics, NFDRS instantaneous calculator, PocketCard, event locator, reports, projections, fire business analysis, weighted SIG and export code are retained. The data transport is newly ported to JavaScript; the original Python disk cache and its hourly fallback request logic are not included. This is not a certified or numerically exact desktop FireFamilyPlus replacement. It uses FEMS-calculated historical NFDRS, plus V3's independent analytical implementations. See TEST_RESULTS.txt for this edition's verification.
