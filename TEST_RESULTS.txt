@@ -1,0 +1,33 @@
+FireFamilyPlus Pro V3 verification — 2026-12-02
+
+PASS: JavaScript syntax checks for app, data, statistics, V3 tools, and NFDRS4.
+PASS: Source-convention percentile, seasonal filter, join, logistic regression,
+      residual deviance, and failure-handling regression tests.
+PASS: Weighted complete-day SIG, observed-over-forecast precedence, and
+      incomplete-station-day exclusion test.
+PASS: NFDRS4 calculator golden vectors for V, W, X, Y, and Z; validation and
+      wind-sensitivity tests. Inputs match the original calculator source
+      defaults and equations port the official USFS iCalcIndexes routine.
+PASS: Three mocked Python fire-occurrence tests (pagination/cache, incomplete
+      response, and no reported fires) plus Python compilation.
+PASS: Local HTTP checks for root, health, all V3 assets, and 1,956 stations.
+PASS: Start.bat selected an existing approved portable Python and its --diagnose
+      mode validated recent-weather and historical-NFDRS CSVs with TLS enabled.
+PASS: Interactive browser map rendered; Colorado filtering exposed 89 points;
+      map-click selected Arsenal (52301).
+PASS: Live FEMS retrieval loaded 365 daily records for 2025 and 366 for 2024.
+PASS: Browser exercised climatology, breakpoints, Event Locator, Hourly Event
+      Locator, season report, Term, forecast, PocketCard, NFDRS calculator,
+      exports, fire associations, and fire analysis. Async navigation defect in
+      projections was found, fixed, and retested.
+PASS: Live FPA FOD retrieval returned 398 records for the confirmed Arsenal
+      10 km association in 2024; fire/weather matching and regression rendered.
+PASS: Relevant Event Locator, NFDRS Calculator, PocketCard, and Term job-aid
+      pages were rendered and visually reviewed against the V3 workflows.
+
+NOT VERIFIED: Full numerical/report equivalence with the installed desktop
+application. Windows was still awaiting the user's UAC approval for the
+FireFamilyPlus 5 MSI in the full archival distribution, which automation cannot
+approve. The source defaults and
+job aids were compared, but desktop-binary parity and every export edge case
+remain certification work. No exact-equivalence claim is made.
